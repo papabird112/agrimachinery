@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เครื่องจักรกลเกษตร — Agricultural Machinery</title>
+  <meta name="description" content="บทเรียนเชิงโต้ตอบ เครื่องจักรกลเกษตร สำหรับนักศึกษาวิศวกรรมเกษตร ชั้นปีที่ 2–3 (15 สัปดาห์) อ้างอิง Srivastava et al. Engineering Principles of Agricultural Machines" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX : การเรนเดอร์สมการ -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+
+  <!-- Tailwind (play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // ตั้งค่า Tailwind : ใช้ dark mode แบบ class เพื่อให้ปุ่มสลับธีมควบคุมได้เอง
+    // สีหลัก "brand" = เขียวไร่นา (field green)
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans Thai', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50:'#f3faeb',100:'#e4f3d3',200:'#c9e8ab',300:'#a5d778',
+              400:'#82c34d',500:'#63a72f',600:'#4c8622',700:'#3b671d',
+              800:'#32531c',900:'#2b461b',950:'#142609',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Lucide Icons (unpkg — ลิงก์ cdnjs เดิมของเวอร์ชันนี้ตอบ 404) -->
+  <script defer src="https://unpkg.com/lucide@0.396.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
+
+  <!-- ===== แถบบนสุด (Top bar) ===== -->
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+    <div class="mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-3">
+
+      <button id="nav-toggle" class="icon-btn lg:hidden" aria-label="เปิดเมนูบทเรียน" aria-expanded="false">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+
+      <a href="#/home" class="flex min-w-0 items-center gap-3">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-sm">
+          <i data-lucide="tractor" class="h-5 w-5"></i>
+        </span>
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-bold leading-tight sm:text-base">เครื่องจักรกลเกษตร</span>
+          <span class="block truncate text-xs leading-tight text-slate-500 dark:text-slate-400">Agricultural Machinery &middot; วิศวกรรมเกษตร ปี 2–3</span>
+        </span>
+      </a>
+
+      <div class="ml-auto flex items-center gap-2">
+        <div class="hidden items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 dark:border-slate-800 sm:flex">
+          <i data-lucide="target" class="h-4 w-4 text-brand-600 dark:text-brand-400"></i>
+          <span class="text-xs text-slate-500 dark:text-slate-400">ความเข้าใจ</span>
+          <span id="global-score" class="font-mono text-xs font-semibold">0/60</span>
+        </div>
+        <!-- ปุ่มลัด: กดวนเพื่อขยายขนาดตัวอักษร -->
+        <button id="font-cycle" class="icon-btn" aria-label="เปลี่ยนขนาดตัวอักษร" title="เปลี่ยนขนาดตัวอักษร">
+          <span class="font-bold leading-none" style="font-size:1.05rem">ก</span><span class="font-bold leading-none" style="font-size:.7rem">ก</span>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด">
+          <i data-lucide="sun" class="hidden h-5 w-5 dark:block"></i>
+          <i data-lucide="moon" class="h-5 w-5 dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-0.5 w-full bg-transparent">
+      <div id="read-progress" class="h-full w-0 bg-gradient-to-r from-brand-400 to-amber-500 transition-[width] duration-150"></div>
+    </div>
+  </header>
+
+  <div id="top" class="mx-auto flex max-w-[1600px]">
+
+    <!-- ===== แถบนำทางด้านข้าง (Sidebar) ===== -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-[19rem] -translate-x-full overflow-y-auto border-r border-slate-200 bg-white p-4 transition-transform duration-300 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:z-20 lg:translate-x-0 lg:bg-transparent lg:dark:bg-transparent">
+
+      <div class="mb-3 flex items-center justify-between lg:hidden">
+        <span class="text-sm font-semibold">เมนูบทเรียน</span>
+        <button id="nav-close" class="icon-btn" aria-label="ปิดเมนู"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+
+      <p class="px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">15 สัปดาห์</p>
+      <nav id="module-nav" class="space-y-1"></nav>
+
+      <p class="px-2 pb-2 pt-5 text-xs font-semibold uppercase tracking-wider text-slate-400">ส่วนเสริม</p>
+      <nav id="extra-nav" class="space-y-1"></nav>
+
+      <!-- ===== แผงตั้งค่าการแสดงผล : พื้นหลัง + ขนาดตัวอักษร ===== -->
+      <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <i data-lucide="settings-2" class="h-4 w-4"></i> การแสดงผล
+        </div>
+
+        <span class="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">สีพื้นหลัง</span>
+        <div id="theme-picker" class="mb-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="เลือกสีพื้นหลัง">
+          <button type="button" class="opt" data-theme="light">
+            <i data-lucide="sun" class="h-4 w-4"></i><span>สว่าง</span>
+          </button>
+          <button type="button" class="opt" data-theme="dark">
+            <i data-lucide="moon" class="h-4 w-4"></i><span>มืด</span>
+          </button>
+          <button type="button" class="opt" data-theme="system">
+            <i data-lucide="monitor" class="h-4 w-4"></i><span>ตามระบบ</span>
+          </button>
+        </div>
+
+        <span class="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">ขนาดตัวอักษร</span>
+        <div id="fontsize-picker" class="grid grid-cols-4 gap-1.5" role="radiogroup" aria-label="เลือกขนาดตัวอักษร">
+          <button type="button" class="opt" data-fs="1"><span style="font-size:.75rem">ก</span><span>เล็ก</span></button>
+          <button type="button" class="opt" data-fs="2"><span style="font-size:.95rem">ก</span><span>ปกติ</span></button>
+          <button type="button" class="opt" data-fs="3"><span style="font-size:1.15rem">ก</span><span>ใหญ่</span></button>
+          <button type="button" class="opt" data-fs="4"><span style="font-size:1.4rem">ก</span><span>ใหญ่สุด</span></button>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          ค่าที่เลือกจะถูกจดจำไว้ในเครื่องนี้ และใช้กับทุกหน้าโดยอัตโนมัติ
+        </p>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-900/60">
+        <div class="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <i data-lucide="brain-circuit" class="h-4 w-4"></i> Intuition Score
+        </div>
+        <div class="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div id="score-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 to-brand-500 transition-all duration-500"></div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+          ตอบคำถามเชิงสัญชาตญาณให้ครบทั้ง 15 สัปดาห์ เพื่อตรวจความเข้าใจเชิงวิศวกรรมของตนเอง
+          (ผลบันทึกไว้ในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด)
+        </p>
+        <button id="reset-progress" class="mt-2 text-xs font-medium text-brand-600 hover:underline dark:text-brand-400">ล้างผลการตอบทั้งหมด</button>
+      </div>
+    </aside>
+
+    <div id="nav-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- ===== เนื้อหาหลัก ===== -->
+    <main id="content" class="min-w-0 flex-1 px-4 pb-24 pt-6 sm:px-6 lg:px-10"></main>
+  </div>
+
+  <button id="to-top" class="fixed bottom-5 right-5 z-30 hidden rounded-full bg-brand-600 p-3 text-white shadow-lg transition hover:bg-brand-700" aria-label="กลับขึ้นด้านบน">
+    <i data-lucide="arrow-up" class="h-5 w-5"></i>
+  </button>
+
+  <!-- ===== สคริปต์ : utils -> theme -> ข้อมูลเนื้อหา -> เครื่องมือจำลอง -> quiz -> แอป =====
+       ใช้ classic script ทั้งหมด (ไม่ใช่ ES module) เพื่อให้เปิดจากไฟล์ได้ตรง ๆ ผ่าน file:// -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/theme.js"></script>
+
+  <script src="assets/js/content/module01.js"></script>
+  <script src="assets/js/content/module02.js"></script>
+  <script src="assets/js/content/module03.js"></script>
+  <script src="assets/js/content/module04.js"></script>
+  <script src="assets/js/content/module05.js"></script>
+  <script src="assets/js/content/module06.js"></script>
+  <script src="assets/js/content/module07.js"></script>
+  <script src="assets/js/content/module08.js"></script>
+  <script src="assets/js/content/module09.js"></script>
+  <script src="assets/js/content/module10.js"></script>
+  <script src="assets/js/content/module11.js"></script>
+  <script src="assets/js/content/module12.js"></script>
+  <script src="assets/js/content/module13.js"></script>
+  <script src="assets/js/content/module14.js"></script>
+  <script src="assets/js/content/module15.js"></script>
+  <script src="assets/js/content/references.js"></script>
+
+  <script src="assets/js/sims/fieldcap.js"></script>
+  <script src="assets/js/sims/engine.js"></script>
+  <script src="assets/js/sims/motor.js"></script>
+  <script src="assets/js/sims/ujoint.js"></script>
+  <script src="assets/js/sims/hydraulic.js"></script>
+  <script src="assets/js/sims/guidance.js"></script>
+  <script src="assets/js/sims/traction.js"></script>
+  <script src="assets/js/sims/draft.js"></script>
+  <script src="assets/js/sims/rotary.js"></script>
+  <script src="assets/js/sims/planter.js"></script>
+  <script src="assets/js/sims/sprayer.js"></script>
+  <script src="assets/js/sims/chopper.js"></script>
+  <script src="assets/js/sims/separation.js"></script>
+  <script src="assets/js/sims/auger.js"></script>
+  <script src="assets/js/sims/cost.js"></script>
+
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

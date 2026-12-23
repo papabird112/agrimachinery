@@ -1,0 +1,347 @@
+/* =============================================================
+   Agricultural Machinery — เครื่องจักรกลเกษตร
+   สไตล์เสริมจาก Tailwind : ใช้เฉพาะส่วนที่ต้องคุมรายละเอียดเอง
+   (สไลเดอร์, ผืนผ้าใบภาพจำลอง, สมการ KaTeX, ข้อความบทความยาว)
+   ============================================================= */
+
+/* ---------- 1. พื้นฐาน ---------- */
+:root {
+  color-scheme: light;
+  --grid-line: rgba(100, 116, 139, 0.14);
+  --hdr: 3.9rem;              /* ความสูงของแถบบนสุด (JS วัดค่าจริงแล้วเขียนทับ) */
+}
+html.dark {
+  color-scheme: dark;
+  --grid-line: rgba(148, 163, 184, 0.12);
+}
+
+/* ---------- 1.1 ระดับขนาดตัวอักษรที่ผู้ใช้เลือกได้ ----------
+   ทุกขนาดในเว็บนี้ใช้หน่วย rem จึงขยาย/ย่อพร้อมกันทั้งหมดอย่างได้สัดส่วน
+   ค่าเริ่มต้นคือ 17px ซึ่งใหญ่กว่าค่ามาตรฐานของเบราว์เซอร์ (16px)
+   เพื่อให้อ่านข้อความภาษาไทยได้สบายตาขึ้น                                   */
+html            { font-size: 17px; }   /* ปกติ   */
+html.fs-1       { font-size: 15px; }   /* เล็ก    */
+html.fs-2       { font-size: 17px; }   /* ปกติ   */
+html.fs-3       { font-size: 19.5px; } /* ใหญ่    */
+html.fs-4       { font-size: 22px; }   /* ใหญ่มาก */
+
+body { -webkit-tap-highlight-color: transparent; }
+
+/* เว้นที่ให้ header แบบ sticky เวลาเลื่อนไปยัง anchor */
+[id] { scroll-margin-top: calc(var(--hdr) + 1rem); }
+
+/* แถบนำทางด้านข้างอิงความสูงจริงของ header แทนค่าคงที่แบบพิกเซล
+   เพื่อให้ยังวางตัวถูกต้องเมื่อผู้ใช้ขยายตัวอักษร */
+@media (min-width: 1024px) {
+  #sidebar {
+    top: var(--hdr);
+    height: calc(100vh - var(--hdr));
+  }
+}
+
+/* แถบเลื่อนบาง ๆ ให้เข้ากับธีม */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+}
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 2. ปุ่มไอคอน ---------- */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 0.75rem;
+  color: rgb(71 85 105);
+  transition: background-color .15s ease, color .15s ease;
+}
+.icon-btn:hover { background: rgb(241 245 249); color: rgb(15 23 42); }
+html.dark .icon-btn { color: rgb(148 163 184); }
+html.dark .icon-btn:hover { background: rgb(30 41 59); color: rgb(241 245 249); }
+
+/* ปุ่มลัดขนาดตัวอักษร : วาง "กก" สองขนาดเรียงกันในแนวนอน */
+#font-cycle {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+}
+
+/* ---------- 3. เมนูด้านข้าง ---------- */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  width: 100%;
+  border-radius: .75rem;
+  padding: .55rem .7rem;
+  font-size: .9375rem;
+  font-weight: 500;
+  text-align: left;
+  color: rgb(71 85 105);
+  transition: background-color .15s ease, color .15s ease;
+}
+.nav-item:hover { background: rgb(241 245 249); color: rgb(15 23 42); }
+html.dark .nav-item { color: rgb(148 163 184); }
+html.dark .nav-item:hover { background: rgb(30 41 59); color: rgb(241 245 249); }
+
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(99,167,47,.14), rgba(99,167,47,.04));
+  color: rgb(59 103 29);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 0 rgb(99 167 47);
+}
+html.dark .nav-item.active {
+  background: linear-gradient(90deg, rgba(130,195,77,.16), rgba(130,195,77,.03));
+  color: rgb(165 215 120);
+}
+
+/* ---------- 3.1 ปุ่มตัวเลือกในแผงตั้งค่าการแสดงผล ---------- */
+.opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+  border-radius: .6rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: .45rem .25rem;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgb(100 116 139);
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.opt:hover { border-color: rgb(165 215 120); color: rgb(59 103 29); }
+html.dark .opt { border-color: rgb(51 65 85); background: rgb(15 23 42 / .6); color: rgb(148 163 184); }
+html.dark .opt:hover { border-color: rgb(76 134 34); color: rgb(165 215 120); }
+
+.opt[aria-checked="true"] {
+  border-color: rgb(99 167 47);
+  background: rgb(243 250 235);
+  color: rgb(59 103 29);
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgb(99 167 47);
+}
+html.dark .opt[aria-checked="true"] {
+  background: rgb(20 38 9 / .6);
+  color: rgb(165 215 120);
+}
+
+/* ---------- 4. เนื้อหาแบบบทความ (prose) ---------- */
+.prose-am { font-size: 1.0625rem; line-height: 1.95; }
+.prose-am p { margin: .75rem 0; }
+.prose-am ul, .prose-am ol { margin: .75rem 0; padding-left: 1.35rem; }
+.prose-am ul { list-style: disc; }
+.prose-am ol { list-style: decimal; }
+.prose-am li { margin: .3rem 0; }
+.prose-am h4 {
+  margin: 1.5rem 0 .4rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: rgb(59 103 29);
+}
+html.dark .prose-am h4 { color: rgb(165 215 120); }
+.prose-am strong { font-weight: 700; color: rgb(15 23 42); }
+html.dark .prose-am strong { color: rgb(241 245 249); }
+.prose-am code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .85em;
+  background: rgb(241 245 249);
+  padding: .1rem .35rem;
+  border-radius: .3rem;
+}
+html.dark .prose-am code { background: rgb(30 41 59); }
+
+/* ตารางในเนื้อหา : เลื่อนแนวนอนได้บนจอแคบ */
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+.table-wrap table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: .9375rem; }
+.table-wrap th, .table-wrap td {
+  border-bottom: 1px solid rgb(226 232 240);
+  padding: .5rem .65rem;
+  text-align: left;
+  vertical-align: top;
+}
+html.dark .table-wrap th, html.dark .table-wrap td { border-color: rgb(30 41 59); }
+.table-wrap th {
+  background: rgb(248 250 252);
+  font-weight: 600;
+  white-space: nowrap;
+}
+html.dark .table-wrap th { background: rgb(15 23 42); }
+
+/* ---------- 5. สมการ KaTeX ---------- */
+.katex { font-size: 1.06em; }
+.katex-display {
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .35rem 0;
+}
+.eq-card {
+  border-radius: .85rem;
+  border: 1px solid rgb(201 232 171 / .7);
+  background: linear-gradient(180deg, rgb(243 250 235), rgb(239 249 255 / .35));
+  padding: .35rem 1rem;
+  margin: 1rem 0;
+}
+html.dark .eq-card {
+  border-color: rgb(20 38 9);
+  background: linear-gradient(180deg, rgb(20 38 9 / .55), rgb(20 38 9 / .2));
+}
+
+/* ---------- 6. สไลเดอร์ควบคุมภาพจำลอง ---------- */
+.sim-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(226 232 240);
+  outline: none;
+}
+html.dark .sim-slider { background: rgb(30 41 59); }
+
+.sim-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 19px;
+  width: 19px;
+  border-radius: 50%;
+  background: rgb(99 167 47);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(20, 38, 9, .35);
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+.sim-slider::-webkit-slider-thumb:active { transform: scale(1.15); }
+html.dark .sim-slider::-webkit-slider-thumb { border-color: rgb(15 23 42); }
+
+.sim-slider::-moz-range-thumb {
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: rgb(99 167 47);
+  border: 3px solid #fff;
+  cursor: pointer;
+}
+html.dark .sim-slider::-moz-range-thumb { border-color: rgb(15 23 42); }
+
+/* ---------- 7. ผืนผ้าใบภาพจำลอง ---------- */
+.sim-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    rgb(248 250 252);
+  touch-action: pan-y;
+}
+html.dark .sim-canvas {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    rgb(8 15 30);
+}
+
+/* กล่องแสดงค่าที่คำนวณได้ */
+.readout {
+  border-radius: .6rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: .5rem .65rem;
+}
+html.dark .readout { border-color: rgb(30 41 59); background: rgb(15 23 42 / .6); }
+.readout .label { font-size: .8125rem; color: rgb(100 116 139); display: block; }
+html.dark .readout .label { color: rgb(148 163 184); }
+.readout .value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+/* ---------- 8. แบบทดสอบเชิงสัญชาตญาณ ---------- */
+.choice {
+  display: flex;
+  gap: .7rem;
+  width: 100%;
+  text-align: left;
+  border-radius: .75rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: .7rem .85rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: border-color .15s ease, background-color .15s ease, transform .1s ease;
+}
+html.dark .choice { border-color: rgb(30 41 59); background: rgb(15 23 42 / .5); }
+.choice:not(:disabled):hover { border-color: rgb(130 195 77); background: rgb(243 250 235); }
+html.dark .choice:not(:disabled):hover { border-color: rgb(76 134 34); background: rgb(20 38 9 / .45); }
+.choice:disabled { cursor: default; }
+
+.choice .key {
+  display: grid;
+  place-items: center;
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0;
+  border-radius: .5rem;
+  background: rgb(241 245 249);
+  font-size: .8125rem;
+  font-weight: 700;
+}
+html.dark .choice .key { background: rgb(30 41 59); }
+
+.choice.correct { border-color: rgb(16 185 129); background: rgb(236 253 245); }
+html.dark .choice.correct { background: rgb(6 78 59 / .35); }
+.choice.correct .key { background: rgb(16 185 129); color: #fff; }
+
+.choice.wrong { border-color: rgb(244 63 94); background: rgb(255 241 242); }
+html.dark .choice.wrong { background: rgb(136 19 55 / .3); }
+.choice.wrong .key { background: rgb(244 63 94); color: #fff; }
+
+.choice.muted { opacity: .55; }
+
+/* ---------- 9. ลูกเล่นการเข้าสู่หน้าจอ ---------- */
+.fade-up { animation: fadeUp .35s ease-out both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ---------- 10. การพิมพ์เอกสาร ---------- */
+@media print {
+  header, aside, #to-top, #nav-backdrop { display: none !important; }
+  main { padding: 0 !important; }
+  .sim-canvas { border: 1px solid #ccc; }
+}
+
+/* ---------- 11. ตารางแผนการสอน 15 สัปดาห์ ---------- */
+.plan-row td:first-child { font-family: "JetBrains Mono", monospace; font-weight: 600; white-space: nowrap; }
+.plan-row a { color: rgb(59 103 29); font-weight: 600; }
+html.dark .plan-row a { color: rgb(165 215 120); }
+.plan-row a:hover { text-decoration: underline; }
+
+/* กล่องสรุปสั้นในเนื้อหา (key takeaway) */
+.key-box {
+  border-left: 3px solid rgb(217 119 6);
+  background: rgb(255 251 235);
+  border-radius: .6rem;
+  padding: .6rem .9rem;
+  margin: 1rem 0;
+}
+html.dark .key-box { background: rgb(69 26 3 / .35); border-left-color: rgb(251 191 36); }
