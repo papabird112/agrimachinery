@@ -192,6 +192,13 @@ html.dark .table-wrap th { background: rgb(15 23 42); }
   padding: .35rem 1rem;
   margin: 1rem 0;
 }
+/* สมการในกล่อง: หนึ่งสมการต่อหนึ่งบรรทัด ตัวใหญ่ขึ้นเล็กน้อย ระยะระหว่างบรรทัดกระชับ */
+.eq-card { padding: .6rem 1rem; }
+.eq-card .katex-display { margin: .55rem 0; padding: .2rem 0; }
+.eq-card .katex-display > .katex { font-size: 1.12em; }
+/* เศษส่วนแบบซ้อน (\dfrac) ในบรรทัดข้อความ: เว้นระยะไม่ให้ชนบรรทัดบน–ล่าง */
+.prose-am .katex .mfrac, .choice .katex .mfrac { margin: 0 .08em; }
+.prose-am p, .prose-am li, .choice span { line-height: 2.1; }
 html.dark .eq-card {
   border-color: rgb(20 38 9);
   background: linear-gradient(180deg, rgb(20 38 9 / .55), rgb(20 38 9 / .2));
